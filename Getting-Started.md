@@ -108,7 +108,7 @@ commit;
   (4) 配置注释信息后则是配置信息的键值对信息；  
 ### super-diamond-client
    客户端参考apache configuration，实现其中的部分功能。例如：
-	``` java
+```java
 	public class PropertiesConfigurationTest {
 	
 		@Test
@@ -159,18 +159,18 @@ commit;
 			Assert.assertEquals(System.getenv("JAVA_HOME") + "/lib", configuration.getString("javaHome"));
 		}
 	}
-	```
+```
 	
 ### 客户端连接服务器端方式：
-	<b>java 使用方式</b>
-	```java
+* java 使用方式
+```java
 	PropertiesConfiguration config = new PropertiesConfiguration("localhost", 5001, "test", "development");
 	config.addConfigurationListener(new ConfigurationListenerTest());
 	config.getString("jdbc.url")
-	```
+```
 	
-	<b>spring 使用方式</b>
-	```xml
+* spring 使用方式
+```xml
 	<bean class="org.springframework.context.support.PropertySourcesPlaceholderConfigurer">
 		<property name="properties" ref="propertiesConfiguration" />
 	</bean>
@@ -181,13 +181,13 @@ commit;
 		<constructor-arg index="2" value="test" />
 		<constructor-arg index="3" value="development" />
 	</bean>
-	```
-	<b>客户端连接服务端的参数</b>
+```
+* 客户端连接服务端的参数
 	
 	  客户端连接服务端的参数host、port、projcode、profile、modules、encryptPropNames以及loacalFilePath除了通过构造函数设置之外，同时还可以通过环境变量和jvm参数这两种方式设置，避免固定在工程配置文件中。
 	  
-	* 环境变量
-	```shell
+* 环境变量
+```shell
 	export SPUERDIAMOND_HOST=192.168.0.1
 	export SPUERDIAMOND_PORT=8283
 	export SUPERDIAMOND_PROJCODE=javademo
@@ -195,13 +195,13 @@ commit;
 	export SUPERDIAMOND_MODULES=jdbc,common #多个模块之间用逗号分隔，可以设置为空，获取所有模块配置。
 	export SUPERDIAMOND_ENCRYPTPROPNAMES=jdbc.url,jdbc.password #多个配置名之间用逗号分隔，可以设置为空，获取所有加密配置名。
 	export SUPERDIAMOND_LOCALFILEPATH=classpath:/data.properties #自定义客户端本地配置文件备份路径，可以设置为空。
-	```
-	* jvm参数
-	```shell
+```
+* jvm参数
+```shell
 	 -Dsuperdiamond.host=127.0.0.1 -Dsuperdiamond.port=8283  -Dsuperdiamond.projcode=javademo -Dsuperdiamond.profile=production -Dsuperdiamond.modules=jdbc -Dsuperdiamond.encryptPropNames=common:jdbc.password -Dsuperdiamond.localFilePath=classpath:/data.properties
-	```
-	* 构造函数
-	```xml
+```
+* 构造函数
+```xml
 	<bean id="propertiesConfiguration" class="com.github.diamond.client.PropertiesConfigurationFactoryBean">
 		<constructor-arg index="0" value="localhost" />
 		<constructor-arg index="1" value="8283" />
@@ -211,13 +211,13 @@ commit;
 		<constructor-arg index="5" value="common:jdbc.password" />
 		<constructor-arg index="6" value="classpath:/dubbo.properties" />
 	</bean>
-	```
-	* java获取配置信息
-	```java
+```
+* java获取配置信息
+```java
 	ApplicationContext applicationContext = new ClassPathXmlApplicationContext("bean.xml");
 	PropertiesConfiguration config = PropertiesConfigurationFactoryBean.getPropertiesConfiguration();
 	config.getString("jdbc.url")
-	```
+```
 
 ### Rest 接口获取配置：
 通过http获取配置信息，http url格式为：
