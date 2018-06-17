@@ -168,8 +168,25 @@ commit;
 	config.addConfigurationListener(new ConfigurationListenerTest());
 	config.getString("jdbc.url")
 ```
+
+* spring 使用方式（一）
+```xml
+	<!-- 使用superdiamond加载配置项 -->
+	<bean class="com.github.diamond.client.DiamondPropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:/superdiamond.properties</value>
+                                <!--生产环境可以直接覆盖-->
+				<value>file:/iflytek/config/superdiamond/superdiamond.properties</value>
+				<value>file:/iflytek/config/superdiamond/superdiamond-${project.artifactId}.properties</value>
+			</list>
+		</property>
+		<property name="fileEncoding" value="utf-8" />
+		<property name="ignoreResourceNotFound" value="true" />
+	</bean>
+```
 	
-* spring 使用方式
+* spring 使用方式（二）
 ```xml
 	<bean class="org.springframework.context.support.PropertySourcesPlaceholderConfigurer">
 		<property name="properties" ref="propertiesConfiguration" />
