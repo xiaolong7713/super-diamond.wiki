@@ -1,5 +1,5 @@
 ### super-diamond-server 安装
-1. 下载super-diamond代码： git clone https://github.com/talywy/super-diamond.git
+1. 下载super-diamond代码： git clone https://github.com/xiaolong7713/super-diamond.git
 2. 进入super-diamond目录，构建super-diamond父工程： mvn install
 3. super-diamond-server中嵌入jetty运行，构建部署包：mvn install assembly:single -Pproduction，生成super-diamond-server-${version}-bin.tar.gz文件，
 解压运行bin/server.sh start命令。
